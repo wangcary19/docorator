@@ -1,0 +1,63 @@
+{
+  "name": "docorator",
+  "version": "0.1.0",
+  "description": "Attach documentation — URLs or file paths — to classes, methods, and objects with an @Doc decorator, and query it at runtime.",
+  "keywords": [
+    "decorator",
+    "decorators",
+    "documentation",
+    "docs",
+    "annotation",
+    "metadata",
+    "typescript",
+    "runbook",
+    "adr",
+    "doc-links"
+  ],
+  "license": "MIT",
+  "author": "Cary Wang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangcary19/docorator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wangcary19/docorator/issues"
+  },
+  "homepage": "https://github.com/wangcary19/docorator#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.legacy.json",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

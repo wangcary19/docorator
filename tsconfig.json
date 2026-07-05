@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    // tsup's dts builder injects baseUrl, which TS 6 deprecates (TS5101).
+    "ignoreDeprecations": "6.0",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "test/core", "test/stage3", "tsup.config.ts", "vitest.config.ts"]
+}
